@@ -27,9 +27,14 @@ describe('championPhoto', () => {
     expect(championPhoto('spring2026')).toBe(CHAMPION_PHOTOS.spring2026);
   });
 
-  it('shows the newest champions on a season still being played', () => {
-    expect(championPhoto('fall2026')).toBe(DEFAULT_PHOTO);
-    expect(DEFAULT_PHOTO).toBe(CHAMPION_PHOTOS.spring2026);
+  it("shows Fall 2026's own winners on its page", () => {
+    expect(championPhoto('fall2026')).toBe(CHAMPION_PHOTOS.fall2026);
+    expect(CHAMPION_PHOTOS.fall2026).not.toBe(CHAMPION_PHOTOS.spring2026);
+  });
+
+  it('shows the newest champions, Fall 2026, on a season still being played', () => {
+    expect(DEFAULT_PHOTO).toBe(CHAMPION_PHOTOS.fall2026);
+    expect(championPhoto('spring2027')).toBe(DEFAULT_PHOTO);
   });
 
   it("puts a season's winners on its own page and the next season's once their photo is added", () => {
@@ -52,7 +57,7 @@ describe('championPhoto', () => {
   });
 
   it('has nothing to show before any photo is listed', () => {
-    expect(championPhoto('fall2026', {})).toBeNull();
+    expect(championPhoto('spring2027', {})).toBeNull();
   });
 });
 
